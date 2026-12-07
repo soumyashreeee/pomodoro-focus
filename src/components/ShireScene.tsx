@@ -1,5 +1,5 @@
 import { useId } from 'react';
-import { isUnlocked, MILESTONES, nextMilestone } from '../model/scene';
+import { EYE_NOTICE, eyeHasNoticed, isUnlocked, MILESTONES, nextMilestone } from '../model/scene';
 import { plural } from '../model/format';
 
 interface ShireSceneProps {
@@ -14,11 +14,12 @@ export function ShireScene({ sessions, large = false }: ShireSceneProps) {
   const smokePuffs = has('smoke') ? Math.min(5, 2 + Math.floor((sessions - 4) / 8)) : 0;
   const caption =
     sessions === 0 ? 'The hill is waiting' : `${plural(sessions, 'sitting')} on the hill`;
+  const noticed = eyeHasNoticed(sessions);
 
   return (
     <figure className={large ? 'scene-frame scene-frame-large' : 'scene-frame'}>
       <svg viewBox="0 0 960 540" role="img" preserveAspectRatio="xMidYMid meet">
-        <title>{`${caption}. A beagle sits on the crest.`}</title>
+        <title>{noticed ? `${caption}. A beagle sits on the crest. ${EYE_NOTICE}` : `${caption}. A beagle sits on the crest.`}</title>
         <defs>
           <linearGradient id={`${rawId}-sky`} x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stopColor="#e7a56a" />
@@ -41,6 +42,8 @@ export function ShireScene({ sessions, large = false }: ShireSceneProps) {
         <path d="M0 330 C 140 250 260 300 420 286 C 600 270 760 230 960 300 V 540 H 0 Z" fill="#c5d6a4" />
         <path d="M0 380 C 180 300 320 360 520 340 C 700 322 820 300 960 360 V 540 H 0 Z" fill="#8fb573" />
 
+        {noticed && <HorizonEye />}
+
         {has('smial') && <DistantSmial />}
         {(has('sapling') || has('tree')) && <PartyTree x={820} y={332} scale={treeScale} lanterns={has('lanterns')} />}
 
@@ -52,7 +55,7 @@ export function ShireScene({ sessions, large = false }: ShireSceneProps) {
         />
         <path d="M230 520 C 240 400 290 280 400 236 C 330 310 300 400 286 530 Z" fill="#5e9462" opacity="0.55" />
 
-        <HillBeagle />
+        <HillBeagle watching={noticed} />
 
         {has('chimney') && (
           <g>
@@ -130,7 +133,10 @@ export function ShireScene({ sessions, large = false }: ShireSceneProps) {
           <path d="M40 470 c 5 -14 9 -14 12 0" />
         </g>
       </svg>
-      <figcaption className="scene-caption">{caption}</figcaption>
+      <figcaption className="scene-caption">
+        <span>{caption}</span>
+        {noticed && <span className="eye-line">{EYE_NOTICE}</span>}
+      </figcaption>
     </figure>
   );
 }
@@ -203,7 +209,7 @@ export function HillPanel({ sessions }: { sessions: number }) {
   );
 }
 
-function HillBeagle() {
+function HillBeagle({ watching }: { watching: boolean }) {
   return (
     <g className="hill-beagle" transform="translate(392 286)">
       <ellipse cx="6" cy="6" rx="30" ry="5" fill="#214e32" opacity="0.28" />
@@ -228,6 +234,7 @@ function HillBeagle() {
       <ellipse cx="4" cy="10" rx="5.5" ry="3.2" fill="#f7f1e6" stroke="#2a2118" strokeWidth="1.8" />
       <ellipse cx="15" cy="10" rx="5.5" ry="3.2" fill="#f7f1e6" stroke="#2a2118" strokeWidth="1.8" />
       <ellipse cx="-24" cy="4" rx="6" ry="3.4" fill="#f7f1e6" stroke="#2a2118" strokeWidth="1.8" />
+      <g className="beagle-head" transform={watching ? 'rotate(-10 28 -16)' : undefined}>
       <g className="beagle-ear beagle-ear-back">
         <ellipse cx="20" cy="-30" rx="7" ry="12" fill="#8d5a32" stroke="#2a2118" strokeWidth="2" />
       </g>
@@ -244,6 +251,37 @@ function HillBeagle() {
       <ellipse className="beagle-eye" cx="40" cy="-41" rx="2.3" ry="2.6" fill="#2a2118" />
       <circle cx="32.8" cy="-42.8" r="0.7" fill="#fffaf3" />
       <circle cx="40.8" cy="-41.8" r="0.7" fill="#fffaf3" />
+      </g>
+    </g>
+  );
+}
+
+function HorizonEye() {
+  return (
+    <g className="eye-reveal" transform="translate(628 8)">
+      <path
+        d="M8 250 C 28 186 58 142 86 132 C 114 142 146 186 166 250 Z"
+        fill="#3d3140"
+        stroke="#2a2118"
+        strokeWidth="2.6"
+      />
+      <path
+        d="M46 228 C 60 180 78 156 86 148 C 96 156 114 180 128 228 Z"
+        fill="#2a232c"
+        stroke="#2a2118"
+        strokeWidth="2.2"
+      />
+      <rect x="74" y="112" width="24" height="40" rx="3" fill="#241c28" stroke="#2a2118" strokeWidth="2.2" />
+      <path d="M68 114 h36 l-6 9 H74 Z" fill="#4a3a44" stroke="#2a2118" strokeWidth="2" />
+      <g className="eye-glow">
+        <path d="M86 96 C 78 78 86 70 86 70 C 86 70 94 78 86 96 Z" fill="#e07a3a" stroke="#2a2118" strokeWidth="1.7" />
+        <path d="M70 112 C 54 104 56 90 56 90 C 56 90 70 96 70 112 Z" fill="#f6c453" stroke="#2a2118" strokeWidth="1.7" />
+        <path d="M102 112 C 118 104 116 90 116 90 C 116 90 102 96 102 112 Z" fill="#f6c453" stroke="#2a2118" strokeWidth="1.7" />
+      </g>
+      <circle cx="86" cy="108" r="12" fill="#fff6df" stroke="#2a2118" strokeWidth="2.3" />
+      <circle cx="86" cy="108" r="5.2" fill="#c4473a" />
+      <circle cx="86" cy="108" r="2.5" fill="#2a2118" />
+      <circle cx="88.2" cy="106" r="1" fill="#fffaf3" />
     </g>
   );
 }

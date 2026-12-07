@@ -12,6 +12,18 @@ export interface Milestone {
  */
 export const BEAGLE_IS_A_REWARD = false;
 
+/**
+ * Lifetime finished focus sittings, not a daily count. The other gifts on the
+ * hill work the same way, and a daily Eye would vanish again at midnight.
+ */
+export const EYE_AFTER_SITTINGS = 2;
+
+export const EYE_NOTICE = 'The Eye has noticed your diligence.';
+
+export function eyeHasNoticed(finishedFocusSittings: number): boolean {
+  return finishedFocusSittings >= EYE_AFTER_SITTINGS;
+}
+
 export const MILESTONES: Milestone[] = [
   { id: 'door', at: 1, name: 'Round green door', blurb: 'A round green door has opened in the hill.' },
   { id: 'window', at: 2, name: 'Round window', blurb: 'A round window glows from within.' },

@@ -13,7 +13,7 @@ import { getAmbience, showNotification, toGains } from '../audio/ambience';
 import { completionCopy } from '../model/copy';
 import { DEFAULT_AMBIENCE } from '../model/duration';
 import { describeCompletion, reduce, type Action } from '../model/reducer';
-import { milestoneUnlockedAt } from '../model/scene';
+import { EYE_AFTER_SITTINGS, EYE_NOTICE, eyeHasNoticed, milestoneUnlockedAt } from '../model/scene';
 import { loadState, saveState } from '../model/storage';
 import type { AmbienceSettings, AppState, Settings, SoundChannel, SoundName } from '../types';
 
@@ -88,7 +88,9 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     if (!info) return;
     const copy = completionCopy(info.ended, info.next, info.cycleAfterFocus);
     const milestone = info.ended === 'focus' ? milestoneUnlockedAt(info.sessionCount) : null;
-    const body = milestone ? `${copy.body} ${milestone.blurb}` : copy.body;
+    const eyeJustNoticed =
+      info.ended === 'focus' && info.sessionCount === EYE_AFTER_SITTINGS && eyeHasNoticed(info.sessionCount);
+    const body = [copy.body, milestone?.blurb, eyeJustNoticed ? EYE_NOTICE : null].filter(Boolean).join(' ');
     setToast({ title: copy.title, body });
     if (before.settings.chimeEnabled) {
       try {
