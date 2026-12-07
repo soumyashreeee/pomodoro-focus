@@ -13,7 +13,7 @@ A cosy, Shire-themed pomodoro timer you can install on a phone or a computer and
 - Time a focus sitting, a short rest, and a long rest. Change the lengths, and how many sittings make a round.
 - Keep a slate of errands, and tag the sitting you are in.
 - See today's focus time, this week's focus time, sittings per errand, and your current and best daily streaks. A day counts when a focus sitting rings the chime.
-- Watch the hill grow. Finished sittings open a round door, light a window, raise a chimney, send up smoke, and bring mushrooms, a garden, lanterns, a party tree, a neighbouring smial, bunting, and bees.
+- Watch the hill grow. A beagle already sits on the crest. Finished sittings open a round door, light a window, raise a chimney, send up smoke, and bring mushrooms, a garden, lanterns, a party tree, a neighbouring smial, bunting, and bees.
 - Mix three sounds: hearth fire, rain on the hill, and Green Dragon tavern murmur.
 - Hear a small chime, and get a browser notification, when a sitting or a rest ends.
 

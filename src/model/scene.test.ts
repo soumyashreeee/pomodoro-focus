@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isUnlocked, milestoneUnlockedAt, nextMilestone } from './scene';
+import { BEAGLE_IS_A_REWARD, isUnlocked, MILESTONES, milestoneUnlockedAt, nextMilestone } from './scene';
 
 describe('hill milestones', () => {
   it('starts with a bare hill and unlocks the door after one sitting', () => {
@@ -9,6 +9,12 @@ describe('hill milestones', () => {
     expect(milestoneUnlockedAt(1)?.name).toBe('Round green door');
     expect(milestoneUnlockedAt(3)?.id).toBe('chimney');
     expect(milestoneUnlockedAt(5)).toBeNull();
+  });
+
+  it('keeps a beagle on the crest from the first visit', () => {
+    expect(BEAGLE_IS_A_REWARD).toBe(false);
+    expect(MILESTONES.some((item) => item.id === 'beagle')).toBe(false);
+    expect(nextMilestone(0)?.id).toBe('door');
   });
 
   it('grows smoke, the garden, the party tree, and then runs out of new gifts', () => {
