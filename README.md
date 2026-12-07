@@ -45,31 +45,19 @@ The production build ships a web app manifest and a service worker that caches t
 
 ## Deploy
 
-The app is a static Vite build. `dist/` is the site.
+Merging to `main` publishes the site. The workflow [`.github/workflows/pages.yml`](.github/workflows/pages.yml) runs on every push to `main`: it builds with `BASE_PATH=/pomodoro-focus/`, copies `index.html` to `404.html` (so a refresh still opens the app), checks the manifest, service worker scope, and icons, then deploys with the official Pages actions.
 
-### Vercel
+The live site is [https://soumyashreeee.github.io/pomodoro-focus/](https://soumyashreeee.github.io/pomodoro-focus/).
 
-Import the repository, leave the framework as Vite, and use:
+### One-time Pages setting
 
-- Build command: `npm run build`
-- Output directory: `dist`
+The workflow cannot turn Pages on. Before the first deploy, set **Settings > Pages > Source: GitHub Actions** (under Build and deployment, choose GitHub Actions).
 
-No `BASE_PATH` is needed on Vercel.
+Do that before merging, so the push to `main` deploys. If you flip the setting afterwards, open the Actions tab and run **Deploy to GitHub Pages** once.
 
-### GitHub Pages
+### Another host
 
-For a project site at `https://<user>.github.io/pomodoro-focus/`:
-
-```bash
-BASE_PATH=/pomodoro-focus/ npm run build
-cp dist/index.html dist/404.html
-```
-
-Publish the contents of `dist`. Include the trailing slash on `BASE_PATH`. The copied `404.html` lets GitHub Pages fall back to the app if a refresh misses the service worker. On a user site served from `/`, omit `BASE_PATH`.
-
-### Netlify or any static host
-
-Build with `npm run build` and publish `dist`. The app is one page, so no redirect rules are required.
+On Vercel or any host that serves the site from `/`, use `npm run build` with no `BASE_PATH` and publish `dist`. The Pages workflow is only for the `/pomodoro-focus/` address above.
 
 ## Sounds, type, and pictures
 
