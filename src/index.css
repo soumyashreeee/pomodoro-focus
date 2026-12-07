@@ -482,6 +482,24 @@ h3 {
 
 .bee { animation: bob 3.4s ease-in-out infinite; }
 
+.beagle-tail {
+  transform-box: fill-box;
+  transform-origin: 90% 85%;
+  animation: beagle-wag 1.15s ease-in-out infinite;
+}
+
+.beagle-ear {
+  transform-box: fill-box;
+  transform-origin: 75% 8%;
+  animation: beagle-twitch 4.8s ease-in-out infinite;
+}
+
+.beagle-eye {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: beagle-blink 5.4s linear infinite;
+}
+
 @keyframes puff {
   0% { transform: translateY(6px) scale(0.85); opacity: 0; }
   25% { opacity: 0.8; }
@@ -496,6 +514,22 @@ h3 {
 @keyframes bob {
   0%, 100% { transform: translate(0, 0); }
   50% { transform: translate(16px, -12px); }
+}
+
+@keyframes beagle-wag {
+  0%, 100% { transform: rotate(8deg); }
+  50% { transform: rotate(-26deg); }
+}
+
+@keyframes beagle-twitch {
+  0%, 78%, 100% { transform: rotate(0deg); }
+  86% { transform: rotate(12deg); }
+  93% { transform: rotate(-4deg); }
+}
+
+@keyframes beagle-blink {
+  0%, 88%, 100% { transform: scaleY(1); }
+  93% { transform: scaleY(0.12); }
 }
 
 .hill-layout { display: grid; gap: 0.9rem; }

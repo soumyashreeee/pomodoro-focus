@@ -6,6 +6,12 @@ export interface Milestone {
   blurb: string;
 }
 
+/**
+ * The beagle keeps the crest from the first visit. It is company, not a gift
+ * you unlock, so the hill never looks unattended.
+ */
+export const BEAGLE_IS_A_REWARD = false;
+
 export const MILESTONES: Milestone[] = [
   { id: 'door', at: 1, name: 'Round green door', blurb: 'A round green door has opened in the hill.' },
   { id: 'window', at: 2, name: 'Round window', blurb: 'A round window glows from within.' },

@@ -18,7 +18,7 @@ export function ShireScene({ sessions, large = false }: ShireSceneProps) {
   return (
     <figure className={large ? 'scene-frame scene-frame-large' : 'scene-frame'}>
       <svg viewBox="0 0 960 540" role="img" preserveAspectRatio="xMidYMid meet">
-        <title>{caption}</title>
+        <title>{`${caption}. A beagle sits on the crest.`}</title>
         <defs>
           <linearGradient id={`${rawId}-sky`} x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stopColor="#e7a56a" />
@@ -51,6 +51,8 @@ export function ShireScene({ sessions, large = false }: ShireSceneProps) {
           strokeWidth="3"
         />
         <path d="M230 520 C 240 400 290 280 400 236 C 330 310 300 400 286 530 Z" fill="#5e9462" opacity="0.55" />
+
+        <HillBeagle />
 
         {has('chimney') && (
           <g>
@@ -198,6 +200,51 @@ export function HillPanel({ sessions }: { sessions: number }) {
         })}
       </ol>
     </section>
+  );
+}
+
+function HillBeagle() {
+  return (
+    <g className="hill-beagle" transform="translate(392 286)">
+      <ellipse cx="6" cy="6" rx="30" ry="5" fill="#214e32" opacity="0.28" />
+      <g transform="translate(-20 -14)">
+        <g className="beagle-tail">
+          <path d="M0 2 C -16 4 -28 -8 -20 -20" fill="none" stroke="#c9844a" strokeWidth="8" strokeLinecap="round" />
+          <path d="M-20 -20 C -12 -30 -2 -28 2 -18" fill="none" stroke="#f7f1e6" strokeWidth="8" strokeLinecap="round" />
+          <path
+            d="M0 2 C -16 4 -28 -8 -20 -20 C -12 -30 -2 -28 2 -18"
+            fill="none"
+            stroke="#2a2118"
+            strokeWidth="2.2"
+            strokeLinecap="round"
+          />
+        </g>
+      </g>
+      <ellipse cx="-10" cy="-16" rx="24" ry="16" fill="#c9844a" stroke="#2a2118" strokeWidth="2.2" />
+      <path d="M-26 -20 C -18 -34 10 -36 18 -22 C 6 -16 -12 -14 -26 -20 Z" fill="#2a2118" />
+      <ellipse cx="14" cy="-12" rx="14" ry="12" fill="#f7f1e6" stroke="#2a2118" strokeWidth="2.2" />
+      <path d="M4 -4 v14" stroke="#c9844a" strokeWidth="7" strokeLinecap="round" />
+      <path d="M15 -2 v14" stroke="#c9844a" strokeWidth="7" strokeLinecap="round" />
+      <ellipse cx="4" cy="10" rx="5.5" ry="3.2" fill="#f7f1e6" stroke="#2a2118" strokeWidth="1.8" />
+      <ellipse cx="15" cy="10" rx="5.5" ry="3.2" fill="#f7f1e6" stroke="#2a2118" strokeWidth="1.8" />
+      <ellipse cx="-24" cy="4" rx="6" ry="3.4" fill="#f7f1e6" stroke="#2a2118" strokeWidth="1.8" />
+      <g className="beagle-ear beagle-ear-back">
+        <ellipse cx="20" cy="-30" rx="7" ry="12" fill="#8d5a32" stroke="#2a2118" strokeWidth="2" />
+      </g>
+      <circle cx="30" cy="-38" r="15.5" fill="#c9844a" stroke="#2a2118" strokeWidth="2.2" />
+      <g className="beagle-ear">
+        <ellipse cx="16" cy="-32" rx="8" ry="15" fill="#a86b38" stroke="#2a2118" strokeWidth="2" />
+        <ellipse cx="17" cy="-30" rx="3.6" ry="8" fill="#e0b07a" />
+      </g>
+      <path d="M30 -50 C 25 -40 27 -32 32 -30 C 36 -40 35 -50 30 -50 Z" fill="#f7f1e6" />
+      <ellipse cx="40" cy="-34" rx="10" ry="8" fill="#f7f1e6" stroke="#2a2118" strokeWidth="2" />
+      <ellipse cx="48" cy="-34" rx="3.3" ry="2.5" fill="#2a2118" />
+      <path d="M42 -31 q 4 3 8 0" fill="none" stroke="#2a2118" strokeWidth="1.5" strokeLinecap="round" />
+      <ellipse className="beagle-eye" cx="32" cy="-42" rx="2.3" ry="2.6" fill="#2a2118" />
+      <ellipse className="beagle-eye" cx="40" cy="-41" rx="2.3" ry="2.6" fill="#2a2118" />
+      <circle cx="32.8" cy="-42.8" r="0.7" fill="#fffaf3" />
+      <circle cx="40.8" cy="-41.8" r="0.7" fill="#fffaf3" />
+    </g>
   );
 }
 
